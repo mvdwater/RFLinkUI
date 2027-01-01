@@ -90,6 +90,7 @@ class RFLinkGateway:
         self._send_lock = asyncio.Lock()
         self._ack_future: asyncio.Future[str] | None = None
         self._repeat_tasks: dict[str, tuple[str, asyncio.Task[None]]] = {}
+        self.hub_device_id: str | None = None
         self.known_subentries: dict[str, dict[str, Any]] = {
             subentry_id: dict(subentry.data)
             for subentry_id, subentry in entry.subentries.items()
